@@ -92,8 +92,12 @@ public class StudentImpl implements StudentRepository {
         try (EntityManager entityManager = HibernateConfig.getEntityManager()){
             transaction = entityManager.getTransaction();
             transaction.begin();
-            Student student = entityManager.find(Student.class, studentId);
-            Course course = entityManager.find(Course.class, courseId);
+            Student student = entityManager.createQuery(
+                            "select s from Student s left join fetch s.courses where s.id = :id", Student.class)
+                    .setParameter("id", studentId).getSingleResult();
+            Course course = entityManager.createQuery(
+                            "select c from Course c left join fetch c.students where c.id = :id", Course.class)
+                    .setParameter("id", courseId).getSingleResult();
             if (student == null || course == null) throw new RuntimeException("Не найдено студент или курс по Id ");
             student.getCourses().add(course);
             course.getStudents().add(student);

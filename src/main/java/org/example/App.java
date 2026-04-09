@@ -29,8 +29,12 @@ public class App {
                 switch (choice) {
                     // ========== COURSE METHODS ==========
                     case 1 -> {
-                        System.out.println("Вызов saveCourse...");
-                        System.out.println(courseService.saveCourse(new Course("Java " + System.currentTimeMillis(), LocalDate.now(), "Backend")));
+                        System.out.println("--- Создание курса ---");
+                        Course c = new Course();
+                        c.setTitle(readString("Введите название курса: "));
+                        c.setDescription(readString("Введите описание: "));
+                        c.setDateOfStart(LocalDate.now());
+                        System.out.println(courseService.saveCourse(c));
                     }
                     case 2 -> {
                         System.out.print("ID курса: "); Long id = scanner.nextLong();
@@ -41,8 +45,11 @@ public class App {
                         courseService.getAllCourse().forEach(System.out::println);
                     }
                     case 4 -> {
-                        System.out.print("ID курса для Update: "); Long id = scanner.nextLong();
-                        System.out.println(courseService.updateCourse(id, new Course("Updated Title", LocalDate.now(), "Updated Desc")));
+                        Long id = readLong("Введите ID курса для обновления: ");
+                        Course newC = new Course();
+                        newC.setTitle(readString("Новое название: "));
+                        newC.setDescription(readString("Новое описание: "));
+                        System.out.println(courseService.updateCourse(id, newC));
                     }
                     case 5 -> {
                         System.out.print("ID курса для Delete: "); Long id = scanner.nextLong();
@@ -59,8 +66,13 @@ public class App {
 
                     // ========== INSTRUCTOR METHODS ==========
                     case 8 -> {
-                        System.out.println("saveInstructor...");
-                        System.out.println(instructorService.saveInstructor(new Instructor("Aizat", "Duisheeva", "aizat" + System.currentTimeMillis() + "@test.com", "0777")));
+                        System.out.println("--- Новый инструктор ---");
+                        Instructor i = new Instructor();
+                        i.setFirstName(readString("Имя: "));
+                        i.setLastName(readString("Фамилия: "));
+                        i.setEmail(readEmail("Email: "));
+                        i.setPhoneNumber(readString("Телефон: "));
+                        System.out.println(instructorService.saveInstructor(i));
                     }
                     case 9 -> {
                         System.out.print("ID инструктора: "); Long id = scanner.nextLong();
@@ -71,16 +83,26 @@ public class App {
                         instructorService.getAllInstructor().forEach(System.out::println);
                     }
                     case 11 -> {
-                        System.out.print("ID инструктора для Update: "); Long id = scanner.nextLong();
-                        System.out.println(instructorService.updateInstructor(id, new Instructor("NewName", "NewLast", "new" + System.currentTimeMillis() + "@test.com", "000")));
+                        Long id = readLong("Введите ID инструктора: ");
+                        Instructor i = new Instructor();
+                        i.setFirstName(readString("Новое имя: "));
+                        i.setLastName(readString("Фамилия: "));
+                        i.setEmail(readEmail("Новый Email: "));
+                        i.setPhoneNumber(readString("Телефон: "));
+                        System.out.println(instructorService.updateInstructor(id, i));
                     }
                     case 12 -> {
                         System.out.print("ID инструктора для Delete: "); Long id = scanner.nextLong();
                         System.out.println(instructorService.deleteInstructor(id));
                     }
                     case 13 -> {
-                        System.out.print("ID курса: "); Long cid = scanner.nextLong();
-                        Instructor i = new Instructor("Ainazik", "Toktomamatova", "ainazik" + System.currentTimeMillis() + "@test.com", "0555");
+                        Long cid = readLong("ID существующего курса: ");
+                        Instructor i = new Instructor();
+                        System.out.println("--- Новый инструктор ---");
+                        i.setFirstName(readString("Имя нового инструктора: "));
+                        i.setLastName(readString("Фамилия: "));
+                        i.setEmail(readEmail("Email: "));
+                        i.setPhoneNumber(readString("Телефон: "));
                         System.out.println(instructorService.assignInstructorToCourse(i, cid));
                     }
                     case 14 -> {
@@ -90,8 +112,13 @@ public class App {
 
                     // ========== STUDENT METHODS ==========
                     case 15 -> {
-                        System.out.println("saveStudent...");
-                        System.out.println(studentService.saveStudent(new Student("Rashid", "Abdullaev", "rashid" + System.currentTimeMillis() + "@test.kg", "0555")));
+                        Student s = new Student();
+                        System.out.println("--- Регистрация студента ---");
+                        s.setFirstName(readString("Имя: "));
+                        s.setLastName(readString("Фамилия: "));
+                        s.setEmail(readEmail("Email: "));
+                        s.setPhoneNumber(readString("Телефон: "));
+                        System.out.println(studentService.saveStudent(s));
                     }
                     case 16 -> {
                         System.out.print("ID студента: "); Long id = scanner.nextLong();
@@ -102,8 +129,13 @@ public class App {
                         studentService.getAllStudent().forEach(System.out::println);
                     }
                     case 18 -> {
-                        System.out.print("ID студента для Update: "); Long id = scanner.nextLong();
-                        System.out.println(studentService.updateStudent(id, new Student("Updated", "Student", "upd" + System.currentTimeMillis() + "@test.kg", "111")));
+                        Long id = readLong("ID студента для Update: ");
+                        Student s = new Student();
+                        s.setFirstName(readString("Новое имя: "));
+                        s.setLastName(readString("Фамилия: "));
+                        s.setEmail(readEmail("Новый Email: "));
+                        s.setPhoneNumber(readString("Телефон: "));
+                        System.out.println(studentService.updateStudent(id, s));
                     }
                     case 19 -> {
                         System.out.print("ID студента для Delete: "); Long id = scanner.nextLong();
@@ -121,8 +153,13 @@ public class App {
 
                     // ========== LESSON METHODS ==========
                     case 22 -> {
-                        System.out.print("ID курса: "); Long cid = scanner.nextLong();
-                        System.out.println(lessonService.saveLesson(cid, new Lesson(LocalDate.now(), "Hibernate Content")));
+                        Lesson l = new Lesson();
+                        System.out.println("--- Назначение инструктора ---");
+                        Long cid = readLong("ID курса для добавления урока: ");
+                        l.setTitle(readString("Название урока: "));
+                        l.setDescription(readString("Описание: "));
+                        l.setPublisherDate(LocalDate.now());
+                        System.out.println(lessonService.saveLesson(cid, l));
                     }
                     case 23 -> {
                         System.out.print("ID урока: "); Long id = scanner.nextLong();
@@ -133,8 +170,11 @@ public class App {
                         lessonService.getAllLesson().forEach(System.out::println);
                     }
                     case 25 -> {
-                        System.out.print("ID урока для Update: "); Long id = scanner.nextLong();
-                        System.out.println(lessonService.updateLesson(id, new Lesson(LocalDate.now(), "Updated Lesson Content")));
+                        Long lid = readLong("ID урока: ");
+                        Lesson l = new Lesson();
+                        l.setTitle(readString("Новое название: "));
+                        l.setDescription(readString("Описание: "));
+                        System.out.println(lessonService.updateLesson(lid, l));
                     }
                     case 26 -> {
                         System.out.print("ID урока для Delete: "); Long id = scanner.nextLong();
@@ -168,5 +208,26 @@ public class App {
         System.out.println("21. Get Stud. Courses");
         System.out.println("0. ВЫХОД");
         System.out.print("Выбор: ");
+    }
+    private static String readString(String message) {
+        System.out.print(message);
+        String res = scanner.nextLine();
+        if (res.trim().isEmpty()) throw new RuntimeException("Поле не может быть пустым!");
+        return res;
+    }
+
+    private static Long readLong(String message) {
+        System.out.print(message);
+        try {
+            return Long.parseLong(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            throw new RuntimeException("Нужно ввести число (ID)!");
+        }
+    }
+
+    private static String readEmail(String message) {
+        String email = readString(message);
+        if (!email.contains("@")) throw new RuntimeException("Некорректный формат Email (отсутствует @)!");
+        return email;
     }
 }
