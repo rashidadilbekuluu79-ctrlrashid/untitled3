@@ -30,7 +30,6 @@ public class InstructorImpl implements InstructorRepository {
 
     @Override
     public Instructor getByInstructorId(Long id) {
-        // Для чтения можно оставить try-with-resources, это безопасно
         try (EntityManager entityManager = HibernateConfig.getEntityManager()) {
             return entityManager.find(Instructor.class, id);
         } catch (Exception e) {
@@ -49,9 +48,10 @@ public class InstructorImpl implements InstructorRepository {
 
     @Override
     public String updateInstructor(Long id, Instructor instructor) {
-        EntityManager entityManager = HibernateConfig.getEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-        try {
+
+        EntityTransaction transaction = null;
+        try (EntityManager entityManager = HibernateConfig.getEntityManager();){
+            transaction = entityManager.getTransaction();
             transaction.begin();
             Instructor existing = entityManager.find(Instructor.class, id);
             if (existing == null) throw new RuntimeException("Инструктор не найден");
@@ -64,18 +64,18 @@ public class InstructorImpl implements InstructorRepository {
             transaction.commit();
             return "Данные инструктора обновлены";
         } catch (Exception e) {
-            if (transaction.isActive()) transaction.rollback();
-            throw new RuntimeException(e.getMessage());
-        } finally {
-            entityManager.close();
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw new RuntimeException(e);
         }
     }
 
     @Override
     public String deleteInstructor(Long id) {
-        EntityManager entityManager = HibernateConfig.getEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-        try {
+        EntityTransaction transaction = null;
+        try (EntityManager entityManager = HibernateConfig.getEntityManager()){
+            transaction = entityManager.getTransaction();
             transaction.begin();
             Instructor instructor = entityManager.find(Instructor.class, id);
             if (instructor == null) throw new RuntimeException("Инструктор не найден");
@@ -84,18 +84,18 @@ public class InstructorImpl implements InstructorRepository {
             transaction.commit();
             return "Успешно удален";
         } catch (Exception e) {
-            if (transaction.isActive()) transaction.rollback();
-            throw new RuntimeException(e.getMessage());
-        } finally {
-            entityManager.close();
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw new RuntimeException(e);
         }
     }
 
     @Override
     public String assignInstructorToCourse(Instructor instructor, Long courseId) {
-        EntityManager entityManager = HibernateConfig.getEntityManager();
-        EntityTransaction transaction = entityManager.getTransaction();
-        try {
+        EntityTransaction transaction = null;
+        try (EntityManager entityManager = HibernateConfig.getEntityManager()){
+            transaction = entityManager.getTransaction();
             transaction.begin();
             Course course = entityManager.find(Course.class, courseId);
             if (course == null) throw new RuntimeException("Курс с ID " + courseId + " не найден");
@@ -106,10 +106,10 @@ public class InstructorImpl implements InstructorRepository {
             transaction.commit();
             return "успешно добавлено и привязан к курсу";
         } catch (Exception e) {
-            if (transaction.isActive()) transaction.rollback();
-            throw new RuntimeException(e.getMessage());
-        } finally {
-            entityManager.close();
+            if (transaction != null && transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw new RuntimeException(e);
         }
     }
 

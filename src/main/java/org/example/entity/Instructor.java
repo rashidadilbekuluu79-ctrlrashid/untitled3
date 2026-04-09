@@ -32,7 +32,7 @@ public class Instructor {
     @Column(name = "phone_number")
     private String phoneNumber;
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH})
     @JoinTable(
             name = "instructors_courses",
             joinColumns = @JoinColumn(name = "instructor_id"),

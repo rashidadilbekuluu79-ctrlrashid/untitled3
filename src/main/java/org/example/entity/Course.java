@@ -32,11 +32,11 @@ public class Course {
     @ToString.Exclude
     private List<Lesson> lessons = new ArrayList<>();
 
-    @ManyToMany(mappedBy = "courses")
+    @ManyToMany(mappedBy = "courses", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH})
     @ToString.Exclude
     private List<Instructor> instructors = new ArrayList<>();
 
-    @ManyToMany
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH})
     @JoinTable(
             name = "courses_students",
             joinColumns = @JoinColumn(name = "course_id"),

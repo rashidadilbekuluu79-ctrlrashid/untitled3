@@ -31,7 +31,7 @@ public class Student {
     @Column(name = "phone_number")
     private String phoneNumber;
 
-    @ManyToMany(mappedBy = "students")
+    @ManyToMany(mappedBy = "students", cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH})
     @ToString.Exclude
     private List<Course> courses = new ArrayList<>();
 
